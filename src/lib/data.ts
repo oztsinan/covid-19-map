@@ -47,7 +47,7 @@ export const METRICS: Record<
     unit: "per 1M",
     max: 770_000,
     log: true,
-    ramp: ["#1a1712", "#3b2c17", "#7a5424", "#c08a3e", "#e8c27a", "#fbecc8"],
+    ramp: ["#1e1a17", "#43270f", "#80440f", "#c46a14", "#f09a3c", "#ffd9a8"],
   },
   dpm: {
     label: "Deaths per million",

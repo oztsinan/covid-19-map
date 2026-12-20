@@ -41,7 +41,7 @@ export function CountUp({
 
 export function Panel({ className, children, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={clsx("glass rounded-[22px]", className)} {...rest}>
+    <div className={clsx("glass rounded-2xl", className)} {...rest}>
       {children}
     </div>
   );
@@ -60,18 +60,18 @@ export function Stat({
 }) {
   return (
     <div className="min-w-0">
-      <div className="eyebrow mb-1.5 flex items-center gap-1.5">
-        {accent && <span className="size-1.5 rounded-full" style={{ background: accent, boxShadow: `0 0 8px ${accent}` }} />}
+      <div className="label mb-1 flex items-center gap-1.5">
+        {accent && <span className="size-1.5 rounded-full" style={{ background: accent }} />}
         {label}
       </div>
-      <div className="truncate font-mono text-[19px] leading-none tracking-tight text-ivory tabular">{value}</div>
-      {sub && <div className="mt-1.5 truncate text-[11px] text-mute">{sub}</div>}
+      <div className="truncate text-[20px] leading-tight font-semibold text-ivory tabular">{value}</div>
+      {sub && <div className="mt-0.5 truncate text-[12px] text-mute">{sub}</div>}
     </div>
   );
 }
 
 export function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-mute">{children}</kbd>
+    <kbd className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[12px] text-mute">{children}</kbd>
   );
 }

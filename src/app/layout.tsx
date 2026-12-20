@@ -1,19 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-});
-
 const SITE = "https://covid-19-map.sinanozturk.dev";
-const TITLE = "Pandemic Atlas — COVID-19 World Map";
+const TITLE = "Pandemic Atlas: COVID-19 World Map";
 const DESCRIPTION =
   "An interactive 3D globe of the COVID-19 pandemic: cases, deaths and vaccinations for 230+ countries, month by month from 2020 to 2024.";
 
@@ -29,11 +19,11 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#07080a", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b0b0c", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang="en">
       <body className="font-sans">{children}</body>
     </html>
   );

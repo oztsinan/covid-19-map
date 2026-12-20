@@ -16,7 +16,7 @@ type Props = {
   padding: { left: number; right: number; top: number; bottom: number };
 };
 
-const NO_DATA = "#16171a";
+const NO_DATA = "#2c2c2e";
 
 function rampExpression(metric: MetricKey): ExpressionSpecification {
   const ramp = METRICS[metric].ramp;
@@ -98,25 +98,25 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
         version: 8,
         projection: { type: "globe" },
         sky: {
-          "sky-color": "#07080a",
-          "horizon-color": "#2a2216",
-          "fog-color": "#07080a",
+          "sky-color": "#0b0b0c",
+          "horizon-color": "#1c1c1e",
+          "fog-color": "#0b0b0c",
           "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 3, 0.15, 5, 0],
         },
-        light: { anchor: "map", position: [1.5, 200, 30], color: "#fff4dc", intensity: 0.4 },
+        light: { anchor: "map", position: [1.5, 200, 30], color: "#ffffff", intensity: 0.4 },
         sources: {
           countries: { type: "geojson", data: countries, promoteId: "iso" },
           graticule: { type: "geojson", data: graticule() },
         },
         layers: [
-          { id: "ocean", type: "background", paint: { "background-color": "#0a0b0e" } },
+          { id: "ocean", type: "background", paint: { "background-color": "#131315" } },
           {
             id: "graticule",
             type: "line",
             source: "graticule",
             paint: {
-              "line-color": "#d6b46e",
-              "line-opacity": ["case", ["==", ["get", "eq"], true], 0.16, 0.06],
+              "line-color": "#ffffff",
+              "line-opacity": ["case", ["==", ["get", "eq"], true], 0.12, 0.05],
               "line-width": 0.6,
             },
           },
@@ -141,20 +141,9 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
             type: "line",
             source: "countries",
             paint: {
-              "line-color": "#fbecc8",
+              "line-color": "#ffffff",
               "line-width": 1.2,
               "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.9, 0],
-            },
-          },
-          {
-            id: "selected-glow",
-            type: "line",
-            source: "countries",
-            paint: {
-              "line-color": "#d6b46e",
-              "line-width": 7,
-              "line-blur": 6,
-              "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.75, 0],
             },
           },
           {
@@ -162,7 +151,7 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
             type: "line",
             source: "countries",
             paint: {
-              "line-color": "#fbecc8",
+              "line-color": "#ffffff",
               "line-width": 1.6,
               "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 1, 0],
             },

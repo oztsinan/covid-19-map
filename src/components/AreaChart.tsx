@@ -60,14 +60,14 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
   return (
     <div className="relative">
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="eyebrow whitespace-nowrap">{label}</span>
-        <span className="font-mono text-[11px] whitespace-nowrap text-mute tabular">
+        <span className="label whitespace-nowrap">{label}</span>
+        <span className="text-[12px] whitespace-nowrap text-mute tabular">
           {active != null ? (
             <>
               <span className="text-ivory">{full(data[active])}</span> · {dateLabel(dates[active])}
             </>
           ) : (
-            <>peak {full(max)}</>
+            <>Peak {full(max)}</>
           )}
         </span>
       </div>
@@ -85,7 +85,7 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
       >
         <defs>
           <linearGradient id={`f${id}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={color} stopOpacity="0.45" />
+            <stop offset="0" stopColor={color} stopOpacity="0.2" />
             <stop offset="1" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -100,8 +100,8 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
             x2={points[marker][0]}
             y1="0"
             y2={H}
-            stroke="#d6b46e"
-            strokeOpacity="0.35"
+            stroke="white"
+            strokeOpacity="0.4"
             strokeDasharray="2 3"
             vectorEffect="non-scaling-stroke"
           />
@@ -117,7 +117,6 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
             left: `${(points[active][0] / W) * 100}%`,
             top: points[active][1],
             background: color,
-            boxShadow: `0 0 12px ${color}`,
           }}
         />
       )}

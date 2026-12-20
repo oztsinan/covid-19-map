@@ -71,7 +71,7 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
           <motion.div
             role="dialog"
             aria-label="Search countries"
-            className="glass w-full max-w-[520px] overflow-hidden rounded-[22px]"
+            className="glass w-full max-w-[520px] overflow-hidden rounded-2xl"
             initial={{ y: 16, scale: 0.98, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 8, scale: 0.98, opacity: 0 }}
@@ -79,7 +79,7 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-white/[0.06] px-5">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#d6b46e" strokeWidth="1.5">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#98989d" strokeWidth="1.5">
                 <circle cx="7" cy="7" r="5" />
                 <path d="M11 11l3.5 3.5" />
               </svg>
@@ -113,9 +113,9 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
                 >
                   <span className="flex items-baseline gap-3">
                     <span className="text-[14px] text-ivory">{c.name}</span>
-                    <span className="text-[11px] text-mute">{c.continent}</span>
+                    <span className="text-[12px] text-mute">{c.continent}</span>
                   </span>
-                  <span className="font-mono text-[12px] text-gold tabular">{metricValue(metric, c.timeline[metric][monthIndex])}</span>
+                  <span className="text-[12px] text-mute tabular">{metricValue(metric, c.timeline[metric][monthIndex])}</span>
                 </li>
               ))}
             </ul>
