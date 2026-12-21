@@ -39,7 +39,7 @@ export type MetricKey = "cpm" | "dpm" | "vax";
 
 export const METRICS: Record<
   MetricKey,
-  { label: string; short: string; unit: string; max: number; log: boolean; ramp: string[] }
+  { label: string; short: string; unit: string; max: number; log: boolean; color: string }
 > = {
   cpm: {
     label: "Cases per million",
@@ -47,7 +47,7 @@ export const METRICS: Record<
     unit: "per 1M",
     max: 770_000,
     log: true,
-    ramp: ["#1e1a17", "#43270f", "#80440f", "#c46a14", "#f09a3c", "#ffd9a8"],
+    color: "#ff9500",
   },
   dpm: {
     label: "Deaths per million",
@@ -55,7 +55,7 @@ export const METRICS: Record<
     unit: "per 1M",
     max: 6_700,
     log: true,
-    ramp: ["#1a1314", "#3a1619", "#6e1f24", "#a8333a", "#dc6a5f", "#f8c6b4"],
+    color: "#ff3b30",
   },
   vax: {
     label: "Vaccinated, at least one dose",
@@ -63,7 +63,7 @@ export const METRICS: Record<
     unit: "% of people",
     max: 100,
     log: false,
-    ramp: ["#121816", "#15302a", "#1f5246", "#2f8070", "#62b7a0", "#c9eedf"],
+    color: "#34c759",
   },
 };
 

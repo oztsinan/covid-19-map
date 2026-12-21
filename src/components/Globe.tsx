@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Map as MLMap, ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 import { METRICS, type MetricKey } from "@/lib/data";
 
 type Props = {
   metric: MetricKey;
+  /** 0–1 rank of each country within the current month; null when there is no figure */
   values: Map<string, number | null>;
   selected: string | null;
   onSelect: (iso: string | null) => void;
@@ -16,34 +17,9 @@ type Props = {
   padding: { left: number; right: number; top: number; bottom: number };
 };
 
-const NO_DATA = "#2c2c2e";
-
-function rampExpression(metric: MetricKey): ExpressionSpecification {
-  const ramp = METRICS[metric].ramp;
-  const stops: (number | string)[] = [];
-  ramp.forEach((c, i) => stops.push(i / (ramp.length - 1), c));
-  return [
-    "case",
-    ["<", ["coalesce", ["feature-state", "v"], -1], 0],
-    NO_DATA,
-    ["interpolate", ["linear"], ["feature-state", "v"], ...stops],
-  ] as unknown as ExpressionSpecification;
-}
-
-function graticule(): FeatureCollection {
-  const features: FeatureCollection["features"] = [];
-  for (let lng = -180; lng < 180; lng += 20) {
-    const coords: [number, number][] = [];
-    for (let lat = -80; lat <= 80; lat += 2) coords.push([lng, lat]);
-    features.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: coords } });
-  }
-  for (let lat = -60; lat <= 60; lat += 20) {
-    const coords: [number, number][] = [];
-    for (let lng = -180; lng <= 180; lng += 2) coords.push([lng, lat]);
-    features.push({ type: "Feature", properties: { eq: lat === 0 }, geometry: { type: "LineString", coordinates: coords } });
-  }
-  return { type: "FeatureCollection", features };
-}
+/** NASA Blue Marble with shaded relief and bathymetry. Public domain, served by NASA GIBS. */
+const IMAGERY =
+  "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg";
 
 function bboxOf(geom: Geometry): [number, number, number, number] {
   let minX = 180, minY = 90, maxX = -180, maxY = -90;
@@ -89,52 +65,50 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
 
       const key = Object.keys(topology.objects)[0];
       const countries = topo.feature(topology, topology.objects[key] as GeometryCollection) as FeatureCollection;
-      countries.features.forEach((f) => {
-        const iso = f.properties?.iso as string;
-        features.current.set(iso, f.geometry);
-      });
+      countries.features.forEach((f) => features.current.set(f.properties?.iso as string, f.geometry));
 
       const style: StyleSpecification = {
         version: 8,
         projection: { type: "globe" },
         sky: {
-          "sky-color": "#0b0b0c",
-          "horizon-color": "#1c1c1e",
-          "fog-color": "#0b0b0c",
-          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.35, 3, 0.15, 5, 0],
+          "sky-color": "#ffffff",
+          "horizon-color": "#d9e6f2",
+          "fog-color": "#ffffff",
+          "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 4, 0.2, 6, 0],
         },
-        light: { anchor: "map", position: [1.5, 200, 30], color: "#ffffff", intensity: 0.4 },
         sources: {
+          earth: { type: "raster", tiles: [IMAGERY], tileSize: 256, maxzoom: 8 },
           countries: { type: "geojson", data: countries, promoteId: "iso" },
-          graticule: { type: "geojson", data: graticule() },
         },
         layers: [
-          { id: "ocean", type: "background", paint: { "background-color": "#131315" } },
+          { id: "page", type: "background", paint: { "background-color": "#f5f5f7" } },
           {
-            id: "graticule",
-            type: "line",
-            source: "graticule",
-            paint: {
-              "line-color": "#ffffff",
-              "line-opacity": ["case", ["==", ["get", "eq"], true], 0.12, 0.05],
-              "line-width": 0.6,
-            },
+            id: "earth",
+            type: "raster",
+            source: "earth",
+            paint: { "raster-saturation": -0.15, "raster-contrast": -0.05, "raster-fade-duration": 200 },
           },
           {
             id: "fill",
             type: "fill",
             source: "countries",
             paint: {
-              "fill-color": rampExpression(props.current.metric),
-              "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.94],
-              "fill-color-transition": { duration: 450 },
+              "fill-color": METRICS[props.current.metric].color,
+              // the bottom of the field stays clear so the imagery shows; the leaders get the strongest wash
+              "fill-opacity": [
+                "case",
+                ["<", ["coalesce", ["feature-state", "v"], -1], 0],
+                0,
+                ["interpolate", ["linear"], ["feature-state", "v"], 0, 0, 0.4, 0.06, 1, 0.62],
+              ],
+              "fill-color-transition": { duration: 300 },
             },
           },
           {
             id: "borders",
             type: "line",
             source: "countries",
-            paint: { "line-color": "#000000", "line-opacity": 0.55, "line-width": 0.5 },
+            paint: { "line-color": "#ffffff", "line-opacity": 0.45, "line-width": 0.5 },
           },
           {
             id: "hover",
@@ -142,7 +116,7 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
             source: "countries",
             paint: {
               "line-color": "#ffffff",
-              "line-width": 1.2,
+              "line-width": 1.4,
               "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.9, 0],
             },
           },
@@ -152,7 +126,7 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
             source: "countries",
             paint: {
               "line-color": "#ffffff",
-              "line-width": 1.6,
+              "line-width": 2.2,
               "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 1, 0],
             },
           },
@@ -162,8 +136,8 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
       const map = new maplibregl.Map({
         container: container.current,
         style,
-        center: [32, 28],
-        zoom: window.innerWidth < 768 ? 0.9 : 1.75,
+        center: [28, 30],
+        zoom: window.innerWidth < 768 ? 0.9 : 1.8,
         minZoom: 0.6,
         maxZoom: 6,
         attributionControl: false,
@@ -179,7 +153,8 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
         loaded.current = true;
         applyValues();
         applySelected(props.current.selected, false);
-        props.current.onReady?.();
+        // wait for the first imagery so the globe never appears blank
+        map.once("idle", () => props.current.onReady?.());
       });
 
       map.on("mousemove", "fill", (e) => {
@@ -226,17 +201,9 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
         const dt = t - last;
         last = t;
         const idle = t - lastInteraction.current > 6000;
-        if (
-          !reduced &&
-          loaded.current &&
-          idle &&
-          !interacting.current &&
-          !props.current.selected &&
-          !map.isMoving() &&
-          map.getZoom() < 3
-        ) {
+        if (!reduced && loaded.current && idle && !interacting.current && !props.current.selected && !map.isMoving() && map.getZoom() < 3) {
           const c = map.getCenter();
-          map.jumpTo({ center: [c.lng + dt * 0.0035, c.lat] });
+          map.jumpTo({ center: [c.lng + dt * 0.003, c.lat] });
         }
         frame = requestAnimationFrame(spin);
       };
@@ -287,15 +254,15 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
         [minX, minY],
         [maxX, maxY],
       ],
-      { padding: { top: padding.top + 60, bottom: padding.bottom + 60, left: padding.left + 60, right: padding.right + 60 }, maxZoom: 4 },
+      { padding: { top: padding.top + 40, bottom: padding.bottom + 40, left: padding.left + 40, right: padding.right + 40 }, maxZoom: 4 },
     );
     if (!cam) return;
     lastInteraction.current = performance.now();
     map.flyTo({
       center: cam.center,
-      zoom: Math.max(1.2, Math.min((cam.zoom ?? 3) - 0.5, 3.6)),
-      duration: animate ? 2200 : 0,
-      curve: 1.6,
+      zoom: Math.max(1.4, Math.min((cam.zoom ?? 3) - 0.3, 4)),
+      duration: animate ? 1800 : 0,
+      curve: 1.4,
       essential: true,
     });
   }
@@ -303,7 +270,7 @@ export default function Globe({ metric, values, selected, onSelect, onHover, onR
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded.current) return;
-    map.setPaintProperty("fill", "fill-color", rampExpression(metric));
+    map.setPaintProperty("fill", "fill-color", METRICS[metric].color);
   }, [metric]);
 
   useEffect(applyValues, [values]);

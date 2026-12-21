@@ -62,7 +62,7 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/20 px-4 pt-[14vh] backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -71,14 +71,14 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
           <motion.div
             role="dialog"
             aria-label="Search countries"
-            className="glass w-full max-w-[520px] overflow-hidden rounded-2xl"
+            className="w-full max-w-[520px] overflow-hidden rounded-2xl bg-white shadow-[0_20px_60px_rgba(0,0,0,0.2),0_0_0_0.5px_rgba(0,0,0,0.08)]"
             initial={{ y: 16, scale: 0.98, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 8, scale: 0.98, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
             onMouseDown={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 border-b border-white/[0.06] px-5">
+            <div className="flex items-center gap-3 border-b border-line px-5">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#98989d" strokeWidth="1.5">
                 <circle cx="7" cy="7" r="5" />
                 <path d="M11 11l3.5 3.5" />
@@ -90,7 +90,7 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
                 onChange={(e) => setQ(e.target.value)}
                 onKeyDown={key}
                 placeholder="Search 230 countries and territories"
-                className="h-14 flex-1 bg-transparent text-[15px] text-ivory placeholder:text-mute focus:outline-none"
+                className="h-14 flex-1 bg-transparent text-[15px] text-ink placeholder:text-mute focus:outline-none"
                 aria-controls="search-results"
                 aria-activedescendant={results[active] ? `opt-${results[active].iso}` : undefined}
               />
@@ -108,11 +108,11 @@ export default function Search({ open, onClose, countries, metric, monthIndex, o
                   onMouseMove={() => setActive(i)}
                   onClick={() => onPick(c.iso)}
                   className={`flex cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 transition-colors ${
-                    i === active ? "bg-white/[0.06]" : ""
+                    i === active ? "bg-fill" : ""
                   }`}
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="text-[14px] text-ivory">{c.name}</span>
+                    <span className="text-[14px] text-ink">{c.name}</span>
                     <span className="text-[12px] text-mute">{c.continent}</span>
                   </span>
                   <span className="text-[12px] text-mute tabular">{metricValue(metric, c.timeline[metric][monthIndex])}</span>

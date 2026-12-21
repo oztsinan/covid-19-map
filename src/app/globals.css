@@ -3,52 +3,57 @@
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
 
-  --color-ink: #0b0b0c;
-  --color-ink-2: #1c1c1e;
-  --color-ivory: #f5f5f7;
-  --color-mute: #98989d;
+  --color-page: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-line: rgb(0 0 0 / 0.08);
+  --color-fill: rgb(118 118 128 / 0.12);
+  --color-blue: #0071e3;
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 
 @layer base {
   button:not(:disabled), [role="button"], [role="option"], [role="tab"], a[href], summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
 }
 
-html, body { height: 100%; background: var(--color-ink); color: var(--color-ivory); }
+html, body { height: 100%; background: var(--color-page); color: var(--color-ink); }
 body { -webkit-font-smoothing: antialiased; overflow: hidden; }
 
-::selection { background: rgb(255 255 255 / 0.2); }
-
-.glass {
-  background: rgb(28 28 30 / 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgb(255 255 255 / 0.08);
+/* Floating card, like the panels over Apple Maps */
+.float {
+  background: rgb(255 255 255 / 0.84);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06);
 }
 
-.label { font-size: 12px; color: var(--color-mute); }
-
 .tabular { font-variant-numeric: tabular-nums; }
-
-.scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.12) transparent; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.15) transparent; }
 
 /* MapLibre chrome */
 .maplibregl-ctrl-attrib { display: none !important; }
 .maplibregl-canvas { outline: none; }
 
-input[type="range"].scrub { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 28px; cursor: pointer; }
-input[type="range"].scrub::-webkit-slider-runnable-track { height: 2px; background: transparent; }
-input[type="range"].scrub::-moz-range-track { height: 2px; background: transparent; }
+/* iOS-style slider */
+input[type="range"].scrub { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+input[type="range"].scrub::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-blue) var(--p, 100%), rgb(118 118 128 / 0.2) var(--p, 100%));
+}
+input[type="range"].scrub::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(118 118 128 / 0.2); }
+input[type="range"].scrub::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--color-blue); }
 input[type="range"].scrub::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 999px;
-  background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
 }
 input[type="range"].scrub::-moz-range-thumb {
-  width: 14px; height: 14px; border: 0; border-radius: 999px;
-  background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  width: 22px; height: 22px; border: 0; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
 }
+input[type="range"].scrub:focus-visible { outline: none; }
+input[type="range"].scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(0 113 227 / 0.35); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

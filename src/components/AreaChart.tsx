@@ -60,11 +60,11 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
   return (
     <div className="relative">
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="label whitespace-nowrap">{label}</span>
+        <span className="text-[13px] whitespace-nowrap text-mute">{label}</span>
         <span className="text-[12px] whitespace-nowrap text-mute tabular">
           {active != null ? (
             <>
-              <span className="text-ivory">{full(data[active])}</span> · {dateLabel(dates[active])}
+              <span className="text-ink">{full(data[active])}</span> · {dateLabel(dates[active])}
             </>
           ) : (
             <>Peak {full(max)}</>
@@ -90,7 +90,7 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
           </linearGradient>
         </defs>
         {[0.25, 0.5, 0.75].map((t) => (
-          <line key={t} x1="0" x2={W} y1={H * t} y2={H * t} stroke="white" strokeOpacity="0.04" vectorEffect="non-scaling-stroke" />
+          <line key={t} x1="0" x2={W} y1={H * t} y2={H * t} stroke="black" strokeOpacity="0.06" vectorEffect="non-scaling-stroke" />
         ))}
         <path d={area} fill={`url(#f${id})`} />
         <path d={line} fill="none" stroke={color} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
@@ -100,19 +100,19 @@ export default function AreaChart({ data, dates, color, label, height = 120, mar
             x2={points[marker][0]}
             y1="0"
             y2={H}
-            stroke="white"
-            strokeOpacity="0.4"
+            stroke="black"
+            strokeOpacity="0.3"
             strokeDasharray="2 3"
             vectorEffect="non-scaling-stroke"
           />
         )}
         {active != null && points[active] && (
-          <line x1={points[active][0]} x2={points[active][0]} y1="0" y2={H} stroke="white" strokeOpacity="0.25" vectorEffect="non-scaling-stroke" />
+          <line x1={points[active][0]} x2={points[active][0]} y1="0" y2={H} stroke="black" strokeOpacity="0.2" vectorEffect="non-scaling-stroke" />
         )}
       </svg>
       {active != null && points[active] && (
         <span
-          className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-ink"
+          className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white"
           style={{
             left: `${(points[active][0] / W) * 100}%`,
             top: points[active][1],
